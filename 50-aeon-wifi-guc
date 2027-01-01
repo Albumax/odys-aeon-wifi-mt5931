@@ -1,0 +1,4 @@
+#!/bin/sh
+# after every connection: the driver starts with power saving on
+[ "$1" = wlan0 ] && [ "$2" = up ] && systemctl start --no-block aeon-wifi-guc.service
+exit 0

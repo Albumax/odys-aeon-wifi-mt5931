@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+"""Wi-Fi power saving: aeon-wifi-guc ac|kapat|oto|goster. oto: on only while the screen is off. Off = answers at once; on = the radio sleeps between packets."""
+import os, socket, struct, sys
+s = socket.socket(socket.AF_NETLINK, socket.SOCK_RAW, 16); s.bind((0, 0)); s.settimeout(3)
+at = lambda t, d: struct.pack("<HH", 4 + len(d), t) + d + b"\0" * (-len(d) % 4)
+def ask(fam, cmd, body, ack=0):
+    m = struct.pack("<BBH", cmd, 1, 0) + body; s.send(struct.pack("<IHHII", 16 + len(m), fam, 1 | ack, 1, 0) + m); d = s.recv(65536)
+    if struct.unpack_from("<H", d, 4)[0] == 2:
+        e = struct.unpack_from("<i", d, 16)[0]
+        if e: sys.exit("hata %d" % e)
+        return {}
+    r = {}; i = 20
+    while i + 4 <= len(d):
+        n, t = struct.unpack_from("<HH", d, i)
+        if n < 4: break
+        r[t & 0x3fff] = d[i + 4:i + n]; i += (n + 3) & ~3
+    return r
+fam = struct.unpack("<H", ask(16, 3, at(2, b"nl80211\0"))[1])[0]; dev = at(3, struct.pack("<I", socket.if_nametoindex("wlan0")))
+k = sys.argv[1] if len(sys.argv) > 1 else "goster"
+if k == "oto": k = "ac" if os.path.exists("/run/user/1000/aeon-ekran-kapali") else "kapat"
+if k in ("ac", "kapat"): ask(fam, 61, dev + at(93, struct.pack("<I", k == "ac")), 4)
+print("guc tasarrufu:", "acik" if struct.unpack("<I", ask(fam, 62, dev)[93])[0] else "kapali")

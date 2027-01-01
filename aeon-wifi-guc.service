@@ -1,0 +1,7 @@
+[Unit]
+Description=Wi-Fi power saving only while the screen is off
+StartLimitIntervalSec=0
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/test -e /sys/class/net/wlan0
+ExecStart=/usr/local/sbin/aeon-wifi-guc oto

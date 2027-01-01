@@ -1,0 +1,6 @@
+[Unit]
+Description=Screen switched on or off (mark file of aeon-guc)
+[Path]
+PathChanged=/run/user/1000/aeon-ekran-kapali
+[Install]
+WantedBy=multi-user.target
