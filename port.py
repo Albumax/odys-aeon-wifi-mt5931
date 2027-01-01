@@ -1,4 +1,4 @@
-"""Changes to MediaTek's MT5931 driver (written for Linux 3.0) for our kernel 7.2.9. python3 uyarla.py FOLDER
+"""Changes to MediaTek's MT5931 driver (written for Linux 3.0) for our kernel 7.2.9. python3 port.py FOLDER
 Every replacement checks that it finds what it expects, so a different source stops here instead of building wrongly."""
 import re, sys
 from pathlib import Path

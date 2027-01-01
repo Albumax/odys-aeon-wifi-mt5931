@@ -9,9 +9,9 @@ The other MT5931 repositories we found on GitHub (January 2027) still use the ve
 On a Linux PC (or WSL), with [odys-aeon-kernel](https://github.com/Albumax/odys-aeon-kernel) cloned next to this folder:
 
 ```sh
-bash wifi-ekle.sh                     # build only, result in wifi-hazir/
-sudo bash wifi-ekle.sh /mnt/card      # build and install into a mounted SD card
-bash wifi-ekle.sh root@ADDRESS        # build and install over SSH
+bash add-wifi.sh                     # build only, result in wifi-ready/
+sudo bash add-wifi.sh /mnt/card      # build and install into a mounted SD card
+bash add-wifi.sh root@ADDRESS        # build and install over SSH
 ```
 
 The script downloads the kernel and the original driver from their public homes, applies the port, builds the module and installs it. The required packages are listed at the top of the script.
@@ -22,18 +22,18 @@ The full ported source is also available as the branch [`mt5931-linux-7.2`](http
 
 | File | Purpose |
 |---|---|
-| `uyarla.py` | The port itself. Every replacement checks the text it expects, so a different source stops instead of building wrongly |
+| `port.py` | The port itself. Every replacement checks the text it expects, so a different source stops instead of building wrongly |
 | `Kbuild` | Station mode only: no Wi-Fi Direct, no Bluetooth over Wi-Fi, no wireless extensions |
-| `wifi-ekle.sh` | Download, port, build, install |
+| `add-wifi.sh` | Download, port, build, install |
 | `aeon-wifi-guc*`, `50-aeon-wifi-guc` | Power saving off while the screen is on: latency drops from 61 ms to 2 ms |
-| `hiz.py` | Speed test |
+| `speed.py` | Speed test |
 
 ## Good to know
 
 - The chip has no address of its own. Without the module option `adres=02:...` it invents a new one at every start.
 - After the driver has been unloaded the chip only wakes up again with a hardware reset, which the port performs.
 - WPA3 is not supported.
-- **Firmware:** our tablet uses `WIFI_RAM_CODE` from its own Android (V1.0.4). The script installs the version from the Rockchip tree, which also connected in a short test on the tablet. To use your own, set `YAZILIM=/path/WIFI_RAM_CODE`.
+- **Firmware:** our tablet uses `WIFI_RAM_CODE` from its own Android (V1.0.4). The script installs the version from the Rockchip tree, which also connected in a short test on the tablet. To use your own, set `FIRMWARE=/path/WIFI_RAM_CODE`.
 
 ## Credit
 
