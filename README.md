@@ -2,6 +2,8 @@
 
 Ports MediaTek's MT5931 SDIO Wi-Fi driver from **Linux 3.0 to Linux 7.2.9**. Measured on the Odys Aeon tablet: 22-30 Mbit/s, 2.4 GHz, WPA2.
 
+The other MT5931 repositories we found on GitHub (January 2027) still use the vendor's 3.0 kernel. If you have another device with this chip, such as an RK3066 or RK3188 TV stick, this port may be a useful start; it has only been tested on our tablet.
+
 ## Quick start
 
 On a Linux PC (or WSL), with [odys-aeon-kernel](https://github.com/Albumax/odys-aeon-kernel) cloned next to this folder:
@@ -33,7 +35,9 @@ The full ported source is also available as the branch [`mt5931-linux-7.2`](http
 - WPA3 is not supported.
 - **Firmware:** our tablet uses `WIFI_RAM_CODE` from its own Android (V1.0.4). The script installs the version from the Rockchip tree, which also connected in a short test on the tablet. To use your own, set `YAZILIM=/path/WIFI_RAM_CODE`.
 
-MediaTek's original source and firmware are not part of this repository.
+## Credit
+
+Original driver and firmware: **MediaTek**, published in Rockchip's kernel tree, [linux-rockchip](https://github.com/linux-rockchip/linux-rockchip) (branch `mirror/stable-3.0`). This repository holds only our porting work; the full ported source lives in our fork, with the original history and notices intact.
 
 ---
 
